@@ -1,8 +1,8 @@
-#ifdef CONFIG_H
+#ifndef CONFIG_H
 #define CONFIG_H
 #include <stdio.h>
 #include <string.h>
 
-#define BUFFER_INICIAL = 2;
+#define BUFFER_INICIAL 2
 
 #endif
