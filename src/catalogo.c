@@ -91,78 +91,88 @@ int validar_datos(char* ruta) {
     return 0;
 }
 
-Catalogo iniciar_catalogo() {
-    Catalogo catalogo;
-    catalogo.nombre = NULL;
-    catalogo.autor = NULL;
-    catalogo.anio = NULL;
-    catalogo.genero = NULL;
-    catalogo.resumen = NULL;
-    catalogo.cantidad = 0;
-    return catalogo;
+Produccion iniciar_produccion() {
+    Produccion produccion;
+    produccion.nombre = NULL;
+    produccion.autor = NULL;
+    produccion.anioPublicacion = NULL;
+    produccion.genero = NULL;
+    produccion.resumen = NULL;
+    produccion.cantidadEjemplares = 0;
+    return produccion;
 }
 
-Catalogo crear_catalogo(FILE *archivo) {
-    Catalogo catalogo = iniciar_catalogo();
+Ejemplar iniciar_ejemplar() {
+    Ejemplar ejemplar;
+    ejemplar.identificador = NULL;
+    ejemplar.disponible = 1;
+    return ejemplar;
+}
+
+
+Produccion crear_produccion(FILE *archivo) {
+    Produccion produccion = iniciar_produccion();
     char *linea = leer_linea(archivo);
-    if (linea == NULL) return catalogo;
+    if (linea == NULL) return Produccion;
     
     char *token = strtok(linea, "#");
 
     if (token != NULL) {
-        catalogo.nombre = strdup(token);
+        produccion.nombre = strdup(token);
         token = strtok(NULL, "#");
     }
     if (token != NULL) {
-        catalogo.autor = strdup(token);
-        token = strtok(NULL, "#");
-    }
-
-    if (token != NULL) {
-        catalogo.anio = strdup(token);
+        produccion.autor = strdup(token);
         token = strtok(NULL, "#");
     }
 
     if (token != NULL) {
-        catalogo.genero = strdup(token);
+        produccion.anioPublicacion = strdup(token);
         token = strtok(NULL, "#");
     }
 
     if (token != NULL) {
-        catalogo.resumen = strdup(token);
+        produccion.genero = strdup(token);
         token = strtok(NULL, "#");
     }
 
     if (token != NULL) {
-        catalogo.cantidad = atoi(token);
+        produccion.resumen = strdup(token);
+        token = strtok(NULL, "#");
+    }
+
+    if (token != NULL) {
+        produccion.cantidadEjemplares = atoi(token);
     }
     
     free(linea);
-    return catalogo;
+    return produccion;
      
 }
 
-void mostrar_catalogo(Catalogo catalogo) {
-    printf("%s\n", catalogo.nombre);
-    printf("%s\n", catalogo.autor);
-    printf("%s\n", catalogo.anio);
-    printf("%s\n", catalogo.genero);
-    printf("%s\n", catalogo.resumen);
-    printf("%d\n", catalogo.cantidad);
+void mostrar_produccion(Produccion produccion) {
+    printf("%s\n", produccion.nombre);
+    printf("%s\n", produccion.autor);
+    printf("%s\n", produccion.anioPublicacion);
+    printf("%s\n", produccion.genero);
+    printf("%s\n", produccion.resumen);
+    printf("%d\n", produccion.cantidadEjemplares);
 }
 
+
+
 int main() {
-    char *ruta = "../data/catalogo.txt";
+    char *ruta = "../data/Produccion.txt";
     
     if (validar_datos(ruta) == 0) {
         printf("Procesando..\n");
         FILE *archivo = fopen(ruta, "r"); 
-        Catalogo lib1 = crear_catalogo(archivo);
-        Catalogo lib2 = crear_catalogo(archivo);
-        Catalogo lib3 = crear_catalogo(archivo);
-        mostrar_catalogo(lib1);
-        mostrar_catalogo(lib2);
-        mostrar_catalogo(lib3);
+        Produccion lib1 = crear_produccion(archivo);
+        Produccion lib2 = crear_produccion(archivo);
+        Produccion lib3 = crear_produccion(archivo);
+        mostrar_Produccion(lib1);
+        mostrar_Produccion(lib2);
+        mostrar_Produccion(lib3);
         fclose(archivo);
         
     } else {
