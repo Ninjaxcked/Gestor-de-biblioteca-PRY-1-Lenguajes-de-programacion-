@@ -1,8 +1,5 @@
 #ifndef USUARIO_H
 #define USUARIO_H
-#include <stdio.h>
-#include <string.h>
-#include "config.h"
 
 /**
  * @struct Usuario
