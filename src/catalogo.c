@@ -113,7 +113,7 @@ Ejemplar iniciar_ejemplar() {
 Produccion crear_produccion(FILE *archivo) {
     Produccion produccion = iniciar_produccion();
     char *linea = leer_linea(archivo);
-    if (linea == NULL) return Produccion;
+    if (linea == NULL) return produccion;
     
     char *token = strtok(linea, "#");
 
