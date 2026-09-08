@@ -1,4 +1,5 @@
 #include "usuario.h"
+#include "usuarios.h";
 #include "config.h"
 #include <stdio.h>
 #include <string.h>
