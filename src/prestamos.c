@@ -58,8 +58,6 @@ void prestamos_registrar(Prestamos *pre, Usuarios *usr, Catalogo *cat,
         return;
     }
 
-    /* Filtramos solo los ejemplares que existen y estan disponibles
-     * para el rango de fechas solicitado */
     char **disponibles = malloc(cantidadEjemplares * sizeof(char *));
     int cantidadDisponibles = 0;
 
@@ -105,12 +103,10 @@ void prestamos_registrar(Prestamos *pre, Usuarios *usr, Catalogo *cat,
 
     pre->cantidad++;
 
-    /* Marcamos los ejemplares como prestados (estado rapido para busqueda) */
     for (int i = 0; i < cantidadDisponibles; i++) {
         catalogo_marcar_prestado(cat, disponibles[i]);
     }
 
-    /* Comprobante */
     printf("\n--- Comprobante de prestamo ---\n");
     printf("Prestamo: %d | Usuario: %s\n", nuevo->identificador, usuarios_nombre(usr, idUsuario));
     printf("Fecha inicio: %s | Fecha entrega: %s\n", nuevo->fechaInicio, nuevo->fechaEntrega);
@@ -196,7 +192,6 @@ void prestamos_mostrar_vencimiento(const Prestamos *pre) {
         printf("No hay prestamos vencidos ni proximos a vencer.\n");
     }
 }
-
 
 static float calcular_monto(long duracion, long diasTardios) {
     float tarifaDia, tarifaTardia;

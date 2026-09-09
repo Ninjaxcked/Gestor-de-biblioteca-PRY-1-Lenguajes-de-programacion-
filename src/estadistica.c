@@ -3,15 +3,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Estructura auxiliar para acumular conteos por clave (nombre, id de
- * usuario, o mes-anio), usada por las tres estadisticas. */
 typedef struct {
     char *clave;
     int cantidad;
-    float monto; /* solo se usa en la estadistica C */
+    float monto;
 } Conteo;
 
-/* Busca una clave dentro del arreglo de conteos; si no existe, la crea. */
 static Conteo *buscar_o_crear(Conteo **conteos, int *cantidad, int *capacidad, const char *clave) {
     Conteo *fin = *conteos + *cantidad;
     for (Conteo *c = *conteos; c < fin; c++) {
@@ -35,8 +32,6 @@ static Conteo *buscar_o_crear(Conteo **conteos, int *cantidad, int *capacidad, c
     return nuevo;
 }
 
-/* Imprime el top N de un arreglo de conteos, ordenado de mayor a menor
- * cantidad (seleccion simple, recorriendo con punteros). */
 static void imprimir_top(Conteo *conteos, int cantidad, int top, const char *etiquetaCantidad, int mostrarMonto) {
     int limite = (cantidad < top) ? cantidad : top;
 
@@ -45,7 +40,7 @@ static void imprimir_top(Conteo *conteos, int cantidad, int top, const char *eti
         Conteo *fin = conteos + cantidad;
 
         for (Conteo *c = conteos; c < fin; c++) {
-            if (c->cantidad < 0) continue; /* ya fue impreso, marcado */
+            if (c->cantidad < 0) continue;
             if (mejor == NULL || c->cantidad > mejor->cantidad) {
                 mejor = c;
             }
@@ -60,7 +55,7 @@ static void imprimir_top(Conteo *conteos, int cantidad, int top, const char *eti
             printf("%d. %s | %s: %d\n", puesto + 1, mejor->clave, etiquetaCantidad, mejor->cantidad);
         }
 
-        mejor->cantidad = -1; /* marca como ya mostrado */
+        mejor->cantidad = -1;
     }
 }
 
@@ -83,7 +78,7 @@ void estadistica_top_producciones(const Prestamos *pre, const Catalogo *cat) {
         char **finIds = p->idsEjemplares + p->cantidadEjemplares;
         for (char **id = p->idsEjemplares; id < finIds; id++) {
             const char *nombreProduccion = catalogo_nombre_de_ejemplar(cat, *id);
-            if (nombreProduccion == NULL) continue; /* ejemplar ya no existe en el catalogo */
+            if (nombreProduccion == NULL) continue;
 
             Conteo *c = buscar_o_crear(&conteos, &cantidad, &capacidad, nombreProduccion);
             c->cantidad++;
@@ -123,9 +118,9 @@ void estadistica_top_meses_recaudado(const Prestamos *pre) {
     const Prestamo *fin = lista + prestamos_cantidad(pre);
 
     for (const Prestamo *p = lista; p < fin; p++) {
-        if (p->estado != PRESTAMO_FINALIZADO) continue; /* solo hay monto si ya se devolvio */
+        if (p->estado != PRESTAMO_FINALIZADO) continue;
 
-        char mesAnio[8]; /* "YYYY-MM" */
+        char mesAnio[8];
         strncpy(mesAnio, p->fechaInicio, 7);
         mesAnio[7] = '\0';
 
