@@ -2,8 +2,16 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "../include/cJSON.h"
 #include "../include/config.h"
 #include "../include/catalogo.h"
+
+typedef struct {
+    Produccion *producciones;
+    size_t capacidad_inicial;
+    size_t cantidad_producciones;
+    // size_t cantidad_producciones;
+} Catalogo;
 
 char *leer_linea(FILE *archivo) {
     char *linea = malloc(BUFFER_INICIAL);
@@ -125,11 +133,11 @@ void mostrar_produccion(Produccion *produccion) {
 
 void mostrar_ejemplar(Ejemplar ejemplar) {
     printf("ID: %s\n", ejemplar.identificador);
-    printf("DISPONIBLE: %d", ejemplar.disponible);
+    printf("DISPONIBLE: %d\n", ejemplar.disponible);
 }
 
 void mostrar_ejemplares(Produccion *produccion) {
-    printf("produccion: %s Cantidad: %d", produccion->nombre, produccion->cantidadEjemplares);
+    printf("produccion: %s Cantidad: %d\n", produccion->nombre, produccion->cantidadEjemplares);
     for(int i = 0; i < produccion->cantidadEjemplares; i++) {
         mostrar_ejemplar(produccion->ejemplares[i]);
     }
@@ -182,7 +190,7 @@ void liberar_produccion(Produccion *produccion) {
         free(produccion->ejemplares[i].identificador);
     }
 
-    free(produccion->ejemplares);
+    //free(produccion->ejemplares);
     free(produccion->ejemplares);
     free(produccion->resumen);
     free(produccion->nombre);
@@ -190,13 +198,6 @@ void liberar_produccion(Produccion *produccion) {
     free(produccion);
 
 }
-
-
-// void asignar_ejemplar(Produccion *produccion) {
-//     for(int i = 0; i < produccion->cantidadEjemplares; i++) {
-//         crear_ejemplar(produccion);
-//     }
-// }
 
 Produccion *crear_produccion(FILE *archivo) {
     Produccion *produccion = iniciar_produccion();
@@ -238,6 +239,91 @@ Produccion *crear_produccion(FILE *archivo) {
     return produccion;
      
 }
+
+Catalogo *iniciar_catalogo() {
+    Catalogo *catalogo = malloc(sizeof(Catalogo));
+    if (catalogo == NULL) {
+        fprintf(stderr, "Error: no se pudo reservar memoria.\n");
+        exit(EXIT_FAILURE);
+    }
+    catalogo->producciones = malloc(sizeof(Produccion));
+    if (catalogo->producciones == NULL) {
+        fprintf(stderr, "Error: no se pudo reservar memoria.\n");
+        exit(EXIT_FAILURE);
+    }
+    catalogo->capacidad_inicial = BUFFER_INICIAL;
+    catalogo->cantidad_producciones = 0;
+    return catalogo;
+}
+
+void liberar_catalogo(Catalogo *catalogo) {
+    if (catalogo == NULL) return;
+    for(int i = 0; i < catalogo->cantidad_producciones; i++) {
+        liberar_producciones(catalogo->producciones[i]);
+    }
+    free(catalogo);
+}
+
+void crear_catalogo(Catalogo *catalogo, Produccion *produccion) {
+    catalogo->producciones[catalogo->cantidad_producciones] = *produccion;
+    if(catalogo->capacidad_inicial == 
+        catalogo->cantidad_producciones) {
+        catalogo->capacidad_inicial = catalogo->capacidad_inicial * sizeof(Catalogo);
+        realloc(catalogo->producciones, catalogo->capacidad_inicial);
+    }
+    catalogo->cantidad_producciones++;
+    //return catalogo;
+}
+
+
+void registrar_producciones() {
+    FILE *archivo;
+    char *info = malloc(BUFFER_INICIAL*sizeof(char));
+    if (archivo = fopen("../data/catalogo.json", "r")) {
+        int arch = fread(info, 1, sizeof(info), archivo); 
+        fclose(archivo);
+        cJSON *json = cJSON_Parse(info);
+        if(json == NULL) {
+            cJSON_Delete(json);
+        }
+        int largo = cJSON_GetArraySize(json);
+        Catalogo *catalogo = malloc(largo*sizeof(Catalogo));
+        catalogo->producciones = malloc(largo*sizeof(Produccion));
+        
+        for(int i = 0; i < largo; i++) {
+            Produccion *produccion = iniciar_produccion();
+            cJSON *json_produccion = cJSON_GetArrayItem(json, i);
+            cJSON *nombre = cJSON_GetObjectItem(json_produccion, "nombre");
+            cJSON *autor  = cJSON_GetObjectItem(json_produccion, "autor");
+            cJSON *anioPublicacion = (cJSON_GetObjectItem(json_produccion, "nombre"));
+            cJSON *genero = cJSON_GetObjectItem(json_produccion, "genero");
+            cJSON *ejemplares = cJSON_GetObjectItem(json_produccion, "ejemplares");
+            cJSON *cantidadEjemplares = cJSON_GetObjectItem(json_produccion, "cantidadEjemplares");
+            for(int i = 0; i < cantidadEjemplares; i++) {
+                Ejemplar *ejemplar = iniciar_ejemplar(produccion);
+                cJSON *json_ejemplar = cJSON_GetArrayItem(ejemplares, i);
+                cJSON *identificador = cJSON_GetObjectItem(json_ejemplar, "identificaro");
+                cJSON *disponible = cJSON_GetObjectItem(json_ejemplar, "disponible");
+                ejemplar->identificador = cJSON_GetStringValue(identificador);
+                ejemplar->disponible = (int)cJSON_GetNumberValue(disponible);
+                produccion->ejemplares[i] = *ejemplar;
+            }
+            produccion->nombre = cJSON_GetStringValue(nombre);
+            produccion->autor  = cJSON_GetStringValue(autor);
+            produccion->anioPublicacion = cJSON_GetStringValue(anioPublicacion);
+            produccion->genero = cJSON_GetStringValue(genero);
+            produccion->cantidadEjemplares = (int)cJSON_GetNumberValue(cantidadEjemplares);
+            crear_catalogo(catalogo, produccion);
+            //Nota: puede que cantidad_producciones 
+            //y largo no tengan un contador sincronizado
+            // catalogo->cantidad_producciones++;
+            //catalogo->producciones[i] = *produccion;
+            
+        }
+    }
+}
+
+
 
 int main() {
     char *ruta = "../data/catalogo.txt";

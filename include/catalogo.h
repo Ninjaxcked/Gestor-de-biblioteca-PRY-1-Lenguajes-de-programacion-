@@ -39,6 +39,8 @@ typedef struct Catalogo Catalogo;
 */
 Catalogo *iniciar_catalogo(void);
 
+void parsear_producciones();
+
 /**
  * @brief Incluye en lote las producciones descritas en un archivo de texto,
  * con el formato nombre#autor#anio#genero#resumen#cantidad por linea.
@@ -72,6 +74,6 @@ void catalogo_guardar_json(const Catalogo *cat, const char *ruta);
  * @param cat Catalogo (vacio) donde se cargan los datos.
  * @param ruta Ruta del archivo json de origen.
 */
-void catalogo_cargar_json(Catalogo *cat, const char *ruta);
+void catalogo_cargar_json(Catalogo *catalogo, const char *ruta);
 
 #endif
