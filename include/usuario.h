@@ -11,15 +11,4 @@ typedef struct {
     char *direccion;
 } Usuario;
 
-/**
- * @struct Usuarios
- * @brief Estructura que almacena a todos los usuarios.
-*/
-typedef struct {
-    Usuario *lista;
-    size_t cantidad_usuarios;
-    size_t capacidad_inicial;
-} Usuarios;
-
-
 #endif

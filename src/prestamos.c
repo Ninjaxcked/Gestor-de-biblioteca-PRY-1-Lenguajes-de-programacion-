@@ -1,5 +1,6 @@
 #include "prestamos.h"
 #include "io.h"
+#include "cJSON.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -55,6 +56,11 @@ void prestamos_registrar(Prestamos *pre, Usuarios *usr, Catalogo *cat,
                           char **idsEjemplares, int cantidadEjemplares) {
     if (!usuarios_existe(usr, idUsuario)) {
         printf("Error: no existe un usuario con identificador %d\n", idUsuario);
+        return;
+    }
+    
+    if (diferencia_dias(fechaInicio, fechaEntrega) < 0) {
+        printf("Error: la fecha de entrega debe ser posterior a la fecha de inicio.\n");
         return;
     }
 
@@ -201,6 +207,7 @@ static float calcular_monto(long duracion, long diasTardios) {
     else { tarifaDia = 100; tarifaTardia = 50; }
 
     float monto = duracion * tarifaDia;
+    
     if (diasTardios > 0) {
         monto += diasTardios * tarifaTardia;
     }
@@ -262,13 +269,94 @@ void liberar_prestamos(Prestamos *pre) {
 }
 
 void prestamos_guardar_json(const Prestamos *pre, const char *ruta) {
-    (void) pre;
-    printf("TODO: prestamos_guardar_json() aun no implementado (ruta: %s)\n", ruta);
+    cJSON *arreglo = cJSON_CreateArray();
+
+    const Prestamo *fin = pre->lista + pre->cantidad;
+    for (const Prestamo *p = pre->lista; p < fin; p++) {
+        cJSON *obj = cJSON_CreateObject();
+        cJSON_AddNumberToObject(obj, "identificador", p->identificador);
+        cJSON_AddNumberToObject(obj, "idUsuario", p->idUsuario);
+        cJSON_AddStringToObject(obj, "fechaInicio", p->fechaInicio);
+        cJSON_AddStringToObject(obj, "fechaEntrega", p->fechaEntrega);
+        cJSON_AddStringToObject(obj, "fechaDevolucion", p->fechaDevolucion ? p->fechaDevolucion : "");
+        cJSON_AddNumberToObject(obj, "estado", (int) p->estado);
+        cJSON_AddNumberToObject(obj, "entregaTardia", p->entregaTardia);
+        cJSON_AddNumberToObject(obj, "monto", p->monto);
+
+        cJSON *arregloIds = cJSON_CreateArray();
+        char **finIds = p->idsEjemplares + p->cantidadEjemplares;
+        for (char **id = p->idsEjemplares; id < finIds; id++) {
+            cJSON_AddItemToArray(arregloIds, cJSON_CreateString(*id));
+        }
+        cJSON_AddItemToObject(obj, "idsEjemplares", arregloIds);
+
+        cJSON_AddItemToArray(arreglo, obj);
+    }
+
+    FILE *archivo = fopen(ruta, "w");
+    if (archivo != NULL) {
+        char *texto = cJSON_Print(arreglo);
+        fputs(texto, archivo);
+        free(texto);
+        fclose(archivo);
+    }
+    cJSON_Delete(arreglo);
 }
 
 void prestamos_cargar_json(Prestamos *pre, const char *ruta) {
-    (void) pre;
-    printf("TODO: prestamos_cargar_json() aun no implementado (ruta: %s)\n", ruta);
+    FILE *archivo = fopen(ruta, "r");
+    if (archivo == NULL) return;
+
+    fseek(archivo, 0, SEEK_END);
+    long tamano = ftell(archivo);
+    rewind(archivo);
+    char *contenido = malloc(tamano + 1);
+    size_t leidos = fread(contenido, 1, tamano, archivo);
+    contenido[leidos] = '\0';
+    fclose(archivo);
+
+    cJSON *arreglo = cJSON_Parse(contenido);
+    free(contenido);
+    if (arreglo == NULL) return;
+
+    int mayorId = 0;
+    int cantidad = cJSON_GetArraySize(arreglo);
+
+    for (int i = 0; i < cantidad; i++) {
+        cJSON *obj = cJSON_GetArrayItem(arreglo, i);
+
+        if (pre->cantidad == pre->capacidad) {
+            pre->capacidad *= 2;
+            pre->lista = realloc(pre->lista, pre->capacidad * sizeof(Prestamo));
+        }
+
+        Prestamo *nuevo = &pre->lista[pre->cantidad];
+        nuevo->identificador = (int) cJSON_GetNumberValue(cJSON_GetObjectItem(obj, "identificador"));
+        nuevo->idUsuario = (int) cJSON_GetNumberValue(cJSON_GetObjectItem(obj, "idUsuario"));
+        nuevo->fechaInicio = copiar_texto(cJSON_GetStringValue(cJSON_GetObjectItem(obj, "fechaInicio")));
+        nuevo->fechaEntrega = copiar_texto(cJSON_GetStringValue(cJSON_GetObjectItem(obj, "fechaEntrega")));
+
+        const char *devolucion = cJSON_GetStringValue(cJSON_GetObjectItem(obj, "fechaDevolucion"));
+        nuevo->fechaDevolucion = (devolucion != NULL && devolucion[0] != '\0') ? copiar_texto(devolucion) : NULL;
+
+        nuevo->estado = (EstadoPrestamo) (int) cJSON_GetNumberValue(cJSON_GetObjectItem(obj, "estado"));
+        nuevo->entregaTardia = (int) cJSON_GetNumberValue(cJSON_GetObjectItem(obj, "entregaTardia"));
+        nuevo->monto = (float) cJSON_GetNumberValue(cJSON_GetObjectItem(obj, "monto"));
+
+        cJSON *arregloIds = cJSON_GetObjectItem(obj, "idsEjemplares");
+        int cantidadIds = cJSON_GetArraySize(arregloIds);
+        nuevo->idsEjemplares = malloc(cantidadIds * sizeof(char *));
+        for (int j = 0; j < cantidadIds; j++) {
+            nuevo->idsEjemplares[j] = copiar_texto(cJSON_GetStringValue(cJSON_GetArrayItem(arregloIds, j)));
+        }
+        nuevo->cantidadEjemplares = cantidadIds;
+
+        if (nuevo->identificador > mayorId) mayorId = nuevo->identificador;
+        pre->cantidad++;
+    }
+
+    pre->siguienteId = mayorId + 1;
+    cJSON_Delete(arreglo);
 }
 
 const Prestamo *prestamos_arreglo(const Prestamos *pre) {

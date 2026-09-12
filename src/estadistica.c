@@ -32,7 +32,8 @@ static Conteo *buscar_o_crear(Conteo **conteos, int *cantidad, int *capacidad, c
     return nuevo;
 }
 
-static void imprimir_top(Conteo *conteos, int cantidad, int top, const char *etiquetaCantidad, int mostrarMonto) {
+static void imprimir_top(Conteo *conteos, int cantidad, int top, const char *etiquetaCantidad,
+                          int mostrarMonto, int ordenarPorMonto) {
     int limite = (cantidad < top) ? cantidad : top;
 
     for (int puesto = 0; puesto < limite; puesto++) {
@@ -41,7 +42,9 @@ static void imprimir_top(Conteo *conteos, int cantidad, int top, const char *eti
 
         for (Conteo *c = conteos; c < fin; c++) {
             if (c->cantidad < 0) continue;
-            if (mejor == NULL || c->cantidad > mejor->cantidad) {
+            float valorActual = ordenarPorMonto ? c->monto : (float) c->cantidad;
+            float valorMejor = (mejor == NULL) ? 0 : (ordenarPorMonto ? mejor->monto : (float) mejor->cantidad);
+            if (mejor == NULL || valorActual > valorMejor) {
                 mejor = c;
             }
         }
@@ -86,7 +89,7 @@ void estadistica_top_producciones(const Prestamos *pre, const Catalogo *cat) {
     }
 
     printf("\n--- Top 3 producciones mas prestadas ---\n");
-    imprimir_top(conteos, cantidad, 3, "Prestamos", 0);
+    imprimir_top(conteos, cantidad, 3, "Prestamos", 0, 0);
     liberar_conteos(conteos, cantidad);
 }
 
@@ -106,7 +109,7 @@ void estadistica_top_usuarios(const Prestamos *pre) {
     }
 
     printf("\n--- Top 3 usuarios con mas prestamos ---\n");
-    imprimir_top(conteos, cantidad, 3, "Prestamos", 0);
+    imprimir_top(conteos, cantidad, 3, "Prestamos", 0, 0);
     liberar_conteos(conteos, cantidad);
 }
 
@@ -130,6 +133,6 @@ void estadistica_top_meses_recaudado(const Prestamos *pre) {
     }
 
     printf("\n--- Top 5 mes-anio con mayor monto recaudado ---\n");
-    imprimir_top(conteos, cantidad, 5, "Prestamos", 1);
+    imprimir_top(conteos, cantidad, 5, "Prestamos", 1, 1);
     liberar_conteos(conteos, cantidad);
 }

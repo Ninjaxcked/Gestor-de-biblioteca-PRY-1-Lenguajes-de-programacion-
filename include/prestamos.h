@@ -82,4 +82,16 @@ void prestamos_guardar_json(const Prestamos *pre, const char *ruta);
 */
 void prestamos_cargar_json(Prestamos *pre, const char *ruta);
 
+/**
+ * @brief Devuelve un puntero de solo lectura al arreglo interno de
+ * prestamos, para que otros modulos (como estadistica) puedan
+ * recorrerlo sin acceder a los campos de gestion internos.
+*/
+const Prestamo *prestamos_arreglo(const Prestamos *pre);
+
+/**
+ * @brief Devuelve la cantidad de prestamos almacenados actualmente.
+*/
+size_t prestamos_cantidad(const Prestamos *pre);
+
 #endif

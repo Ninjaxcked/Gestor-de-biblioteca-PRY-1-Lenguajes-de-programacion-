@@ -1,0 +1,4 @@
+El Principito#Antoine de Saint-Exupéry#1943#Fábula#Un piloto conoce a un pequeño príncipe#5
+1984#George Orwell#1949#Distopía#Registro duplicado a propósito#2
+Libro incompleto#Autor sin mas datos
+Cantidad inválida#Autor X#2020#Género X#Resumen X#no-es-numero

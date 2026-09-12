@@ -1,0 +1,31 @@
+[{
+		"identificador":	1,
+		"idUsuario":	2023145565,
+		"fechaInicio":	"2026-09-11",
+		"fechaEntrega":	"2026-09-10",
+		"fechaDevolucion":	"2026-09-11",
+		"estado":	2,
+		"entregaTardia":	1,
+		"monto":	100,
+		"idsEjemplares":	["LIB - 28", "LIB - 5"]
+	}, {
+		"identificador":	2,
+		"idUsuario":	2024269932,
+		"fechaInicio":	"2024-05-12",
+		"fechaEntrega":	"2025-04-13",
+		"fechaDevolucion":	"2026-09-11",
+		"estado":	2,
+		"entregaTardia":	1,
+		"monto":	111000,
+		"idsEjemplares":	["LIB - 5"]
+	}, {
+		"identificador":	3,
+		"idUsuario":	2024269932,
+		"fechaInicio":	"2024-09-11",
+		"fechaEntrega":	"2026-12-05",
+		"fechaDevolucion":	"",
+		"estado":	0,
+		"entregaTardia":	0,
+		"monto":	0,
+		"idsEjemplares":	["LIB - 2"]
+	}]
