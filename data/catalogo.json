@@ -1,0 +1,52 @@
+[{
+		"nombre":	"Cien años de soledad",
+		"autor":	"Gabriel García Márquez",
+		"anioPublicacion":	1967,
+		"genero":	"Realismo mágico",
+		"resumen":	"Esta novela cuenta la historia",
+		"cantidadEjemplares":	4,
+		"ejemplares":	[{
+				"identificador":	"LIB - 2",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB - 28",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB - 15",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB - 21",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"1984",
+		"autor":	"George Orwell",
+		"anioPublicacion":	1949,
+		"genero":	"Distopía",
+		"resumen":	"En un futuro totalitario, el protagonista lucha contra el régimen",
+		"cantidadEjemplares":	3,
+		"ejemplares":	[{
+				"identificador":	"LIB - 30",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB - 5",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB - 19",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Orgullo y prejuicio",
+		"autor":	"Jane Austen",
+		"anioPublicacion":	1813,
+		"genero":	"Novela romántica",
+		"resumen":	"La historia sigue Elizabeth Bennet mientras",
+		"cantidadEjemplares":	2,
+		"ejemplares":	[{
+				"identificador":	"LIB - 19",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB - 3",
+				"disponible":	1
+			}]
+	}]
