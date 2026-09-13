@@ -1,0 +1,341 @@
+[{
+		"nombre":	"Cien años de soledad",
+		"autor":	"Gabriel García Márquez",
+		"anioPublicacion":	1967,
+		"genero":	"Realismo mágico",
+		"resumen":	"Esta novela cuenta la historia",
+		"cantidadEjemplares":	4,
+		"ejemplares":	[{
+				"identificador":	"LIB-0002",
+				"disponible":	0
+			}, {
+				"identificador":	"LIB-0028",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0015",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0021",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"1984",
+		"autor":	"George Orwell",
+		"anioPublicacion":	1949,
+		"genero":	"Distopía",
+		"resumen":	"En un futuro totalitario, el protagonista lucha contra el régimen",
+		"cantidadEjemplares":	3,
+		"ejemplares":	[{
+				"identificador":	"LIB-0030",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0005",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0029",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Orgullo y prejuicio",
+		"autor":	"Jane Austen",
+		"anioPublicacion":	1813,
+		"genero":	"Novela romántica",
+		"resumen":	"La historia sigue Elizabeth Bennet mientras",
+		"cantidadEjemplares":	2,
+		"ejemplares":	[{
+				"identificador":	"LIB-0019",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0003",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"El Principito",
+		"autor":	"Antoine de Saint-Exupéry",
+		"anioPublicacion":	1943,
+		"genero":	"Fábula",
+		"resumen":	"Un piloto conoce a un pequeño príncipe",
+		"cantidadEjemplares":	5,
+		"ejemplares":	[{
+				"identificador":	"LIB-0031",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0032",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0033",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0034",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0035",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Don Quijote de la Mancha",
+		"autor":	"Miguel de Cervantes",
+		"anioPublicacion":	1605,
+		"genero":	"Novela de caballerías",
+		"resumen":	"Un hidalgo enloquece leyendo libros de caballería y sale a recorrer el mundo",
+		"cantidadEjemplares":	3,
+		"ejemplares":	[{
+				"identificador":	"LIB-0052",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0053",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0054",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Crónica de una muerte anunciada",
+		"autor":	"Gabriel García Márquez",
+		"anioPublicacion":	1981,
+		"genero":	"Realismo mágico",
+		"resumen":	"Un pueblo entero conoce de antemano un crimen que nadie logra evitar",
+		"cantidadEjemplares":	2,
+		"ejemplares":	[{
+				"identificador":	"LIB-0055",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0056",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Fahrenheit 451",
+		"autor":	"Ray Bradbury",
+		"anioPublicacion":	1953,
+		"genero":	"Ciencia ficción",
+		"resumen":	"En una sociedad futura los libros estan prohibidos y se queman",
+		"cantidadEjemplares":	3,
+		"ejemplares":	[{
+				"identificador":	"LIB-0057",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0058",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0059",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Rayuela",
+		"autor":	"Julio Cortázar",
+		"anioPublicacion":	1963,
+		"genero":	"Novela experimental",
+		"resumen":	"La historia de Horacio Oliveira puede leerse en distinto orden de capitulos",
+		"cantidadEjemplares":	2,
+		"ejemplares":	[{
+				"identificador":	"LIB-0060",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0061",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"La casa de los espíritus",
+		"autor":	"Isabel Allende",
+		"anioPublicacion":	1982,
+		"genero":	"Realismo mágico",
+		"resumen":	"La saga de la familia Trueba a lo largo de varias generaciones",
+		"cantidadEjemplares":	3,
+		"ejemplares":	[{
+				"identificador":	"LIB-0062",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0063",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0064",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"El túnel",
+		"autor":	"Ernesto Sabato",
+		"anioPublicacion":	1948,
+		"genero":	"Novela psicológica",
+		"resumen":	"Un pintor narra en primera persona el motivo de un crimen pasional",
+		"cantidadEjemplares":	2,
+		"ejemplares":	[{
+				"identificador":	"LIB-0065",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0066",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Los miserables",
+		"autor":	"Victor Hugo",
+		"anioPublicacion":	1862,
+		"genero":	"Novela histórica",
+		"resumen":	"Un ex convicto busca redimirse en la Francia del siglo diecinueve",
+		"cantidadEjemplares":	4,
+		"ejemplares":	[{
+				"identificador":	"LIB-0067",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0068",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0069",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0070",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Frankenstein",
+		"autor":	"Mary Shelley",
+		"anioPublicacion":	1818,
+		"genero":	"Terror gótico",
+		"resumen":	"Un cientifico crea una criatura a la que luego rechaza y teme",
+		"cantidadEjemplares":	3,
+		"ejemplares":	[{
+				"identificador":	"LIB-0071",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0072",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0073",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Drácula",
+		"autor":	"Bram Stoker",
+		"anioPublicacion":	1897,
+		"genero":	"Terror gótico",
+		"resumen":	"Un abogado viaja a Transilvania y descubre al conde vampiro",
+		"cantidadEjemplares":	2,
+		"ejemplares":	[{
+				"identificador":	"LIB-0074",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0075",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Veinte mil leguas de viaje submarino",
+		"autor":	"Julio Verne",
+		"anioPublicacion":	1870,
+		"genero":	"Ciencia ficción",
+		"resumen":	"Un profesor es capturado a bordo de un submarino comandado por el capitan Nemo",
+		"cantidadEjemplares":	3,
+		"ejemplares":	[{
+				"identificador":	"LIB-0076",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0077",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0078",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"El retrato de Dorian Gray",
+		"autor":	"Oscar Wilde",
+		"anioPublicacion":	1890,
+		"genero":	"Novela filosófica",
+		"resumen":	"Un joven conserva su belleza mientras su retrato envejece por el",
+		"cantidadEjemplares":	2,
+		"ejemplares":	[{
+				"identificador":	"LIB-0079",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0080",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Matar a un ruiseñor",
+		"autor":	"Harper Lee",
+		"anioPublicacion":	1960,
+		"genero":	"Novela social",
+		"resumen":	"Una niña narra los prejuicios raciales de su pueblo natal en el sur de Estados Unidos",
+		"cantidadEjemplares":	4,
+		"ejemplares":	[{
+				"identificador":	"LIB-0081",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0082",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0083",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0084",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"El nombre de la rosa",
+		"autor":	"Umberto Eco",
+		"anioPublicacion":	1980,
+		"genero":	"Novela histórica",
+		"resumen":	"Un monje investiga una serie de muertes en una abadia medieval",
+		"cantidadEjemplares":	2,
+		"ejemplares":	[{
+				"identificador":	"LIB-0085",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0086",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Cumbres borrascosas",
+		"autor":	"Emily Brontë",
+		"anioPublicacion":	1847,
+		"genero":	"Novela romántica",
+		"resumen":	"Una historia de amor y venganza en los paramos de Yorkshire",
+		"cantidadEjemplares":	3,
+		"ejemplares":	[{
+				"identificador":	"LIB-0087",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0088",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0089",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"La metamorfosis",
+		"autor":	"Franz Kafka",
+		"anioPublicacion":	1915,
+		"genero":	"Novela existencial",
+		"resumen":	"Un hombre despierta convertido en un insecto y debe enfrentar el rechazo de su familia",
+		"cantidadEjemplares":	5,
+		"ejemplares":	[{
+				"identificador":	"LIB-0090",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0091",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0092",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0093",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0094",
+				"disponible":	1
+			}]
+	}, {
+		"nombre":	"Ficciones",
+		"autor":	"Jorge Luis Borges",
+		"anioPublicacion":	1944,
+		"genero":	"Cuento",
+		"resumen":	"Una coleccion de relatos breves sobre laberintos espejos y bibliotecas infinitas",
+		"cantidadEjemplares":	3,
+		"ejemplares":	[{
+				"identificador":	"LIB-0095",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0096",
+				"disponible":	1
+			}, {
+				"identificador":	"LIB-0097",
+				"disponible":	0
+			}]
+	}]
