@@ -1,6 +1,7 @@
 #include "prestamos.h"
 #include "io.h"
 #include "cJSON.h"
+#include "config.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -58,7 +59,7 @@ void prestamos_registrar(Prestamos *pre, Usuarios *usr, Catalogo *cat,
         printf("Error: no existe un usuario con identificador %d\n", idUsuario);
         return;
     }
-    
+
     if (diferencia_dias(fechaInicio, fechaEntrega) < 0) {
         printf("Error: la fecha de entrega debe ser posterior a la fecha de inicio.\n");
         return;
@@ -180,7 +181,7 @@ void prestamos_mostrar_vencimiento(const Prestamos *pre) {
         if (diferencia < 0) {
             printf("Prestamo %d | Usuario id: %d | Fecha entrega: %s | VENCIDO\n",
                    p->identificador, p->idUsuario, p->fechaEntrega);
-        } else if (diferencia <= 5) {
+        } else if (diferencia <= DIAS_PROXIMO_A_VENCER) {
             printf("Prestamo %d | Usuario id: %d | Fecha entrega: %s | PROXIMO A VENCER\n",
                    p->identificador, p->idUsuario, p->fechaEntrega);
         } else {
@@ -200,14 +201,15 @@ void prestamos_mostrar_vencimiento(const Prestamos *pre) {
 }
 
 static float calcular_monto(long duracion, long diasTardios) {
+    if (duracion < 1) duracion = 1; /* 0 y 1 dia se cobran igual */
+
     float tarifaDia, tarifaTardia;
 
-    if (duracion <= 7) { tarifaDia = 175; tarifaTardia = 100; }
-    else if (duracion <= 15) { tarifaDia = 150; tarifaTardia = 75; }
-    else { tarifaDia = 100; tarifaTardia = 50; }
+    if (duracion <= LIMITE_DIAS_TRAMO1) { tarifaDia = TARIFA_DIA_TRAMO1; tarifaTardia = TARIFA_TARDIA_TRAMO1; }
+    else if (duracion <= LIMITE_DIAS_TRAMO2) { tarifaDia = TARIFA_DIA_TRAMO2; tarifaTardia = TARIFA_TARDIA_TRAMO2; }
+    else { tarifaDia = TARIFA_DIA_TRAMO3; tarifaTardia = TARIFA_TARDIA_TRAMO3; }
 
     float monto = duracion * tarifaDia;
-    
     if (diasTardios > 0) {
         monto += diasTardios * tarifaTardia;
     }

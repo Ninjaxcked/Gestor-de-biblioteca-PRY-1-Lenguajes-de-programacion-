@@ -1,4 +1,5 @@
 #include "estadistica.h"
+#include "config.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -89,7 +90,7 @@ void estadistica_top_producciones(const Prestamos *pre, const Catalogo *cat) {
     }
 
     printf("\n--- Top 3 producciones mas prestadas ---\n");
-    imprimir_top(conteos, cantidad, 3, "Prestamos", 0, 0);
+    imprimir_top(conteos, cantidad, TOP_PRODUCCIONES, "Prestamos", 0, 0);
     liberar_conteos(conteos, cantidad);
 }
 
@@ -109,7 +110,7 @@ void estadistica_top_usuarios(const Prestamos *pre) {
     }
 
     printf("\n--- Top 3 usuarios con mas prestamos ---\n");
-    imprimir_top(conteos, cantidad, 3, "Prestamos", 0, 0);
+    imprimir_top(conteos, cantidad, TOP_USUARIOS, "Prestamos", 0, 0);
     liberar_conteos(conteos, cantidad);
 }
 
@@ -133,6 +134,6 @@ void estadistica_top_meses_recaudado(const Prestamos *pre) {
     }
 
     printf("\n--- Top 5 mes-anio con mayor monto recaudado ---\n");
-    imprimir_top(conteos, cantidad, 5, "Prestamos", 1, 1);
+    imprimir_top(conteos, cantidad, TOP_MESES, "Prestamos", 1, 1);
     liberar_conteos(conteos, cantidad);
 }
